@@ -60,6 +60,7 @@ const FOV_MID = 35
 const FOV_MAX = 100
 const WHEEL_ZOOM_SNAP = true
 const PINCH_ZOOM_SNAP = true
+const SHOW_ONSCREEN_CONTROLS = false
 
 // ---- temps
 const _tmpV = new THREE.Vector3()
@@ -136,12 +137,12 @@ export async function initViewer(mount: HTMLElement, cfg: ViewerConfig = {}): Pr
   try {
     const vrBtn = VRButton.createButton(renderer)
     Object.assign(vrBtn.style, { position: 'fixed', right: '12px', bottom: '12px' } as Partial<CSSStyleDeclaration>)
-    safeAppend(document.body, vrBtn)
+    if (SHOW_ONSCREEN_CONTROLS) safeAppend(document.body, vrBtn)
   } catch (e) { console.warn('[viewer] VRButton failed', e) }
   try {
     const arBtn = ARButton.createButton(renderer, { requiredFeatures: [] })
     Object.assign(arBtn.style, { position: 'fixed', right: '12px', bottom: '56px' } as Partial<CSSStyleDeclaration>)
-    safeAppend(document.body, arBtn)
+    if (SHOW_ONSCREEN_CONTROLS) safeAppend(document.body, arBtn)
   } catch (e) { console.warn('[viewer] ARButton failed', e) }
 
   // --- scene & camera
@@ -807,7 +808,7 @@ export async function initViewer(mount: HTMLElement, cfg: ViewerConfig = {}): Pr
   fovRow.append(btn18, btn35)
 
   ui.append(fovRow)
-  safeAppend(document.body, ui)
+  if (SHOW_ONSCREEN_CONTROLS) safeAppend(document.body, ui)
 
   function updateBtnStates() {
     const setActive = (btn: HTMLButtonElement, on: boolean) => {
