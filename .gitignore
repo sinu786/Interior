@@ -1,0 +1,9 @@
+.vercel
+fresh-repo
+node_modules
+dist
+.git
+.DS_Store
+*.tsbuildinfo
+src/**/*.js
+public/**/*.DS_Store
